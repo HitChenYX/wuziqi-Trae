@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>五子棋 - 人机对战</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1>五子棋</h1>
+        <p class="subtitle">人机对战 - 挑战香猪1号</p>
+        
+        <div class="game-info">
+            <div class="player-info">
+                <div class="piece-icon black"></div>
+                <span class="player-name">玩家（黑子）</span>
+            </div>
+            <div class="status" id="gameStatus">黑子回合</div>
+            <div class="player-info">
+                <span class="player-name">香猪1号（白子）</span>
+                <div class="piece-icon white"></div>
+            </div>
+        </div>
+
+        <div class="board-container">
+            <div id="board"></div>
+        </div>
+
+        <div class="controls">
+            <button class="primary" onclick="game.restart()">重新开始</button>
+            <button class="secondary" onclick="game.undo()">悔棋</button>
+        </div>
+    </div>
+
+    <div class="modal" id="gameOverModal">
+        <div class="modal-content">
+            <h2 id="winnerText">游戏结束</h2>
+            <p id="gameOverMessage">恭喜获胜！</p>
+            <button class="primary" onclick="game.closeModal()">再来一局</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
